@@ -39,9 +39,9 @@ fieldset{border:0}[hidden]{display:none!important}
 
 .hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:flex-end;overflow:hidden;padding:128px 0 64px}
 .hero .wrap{width:100%;position:relative;z-index:2}
-.hero__t{font-size:clamp(4rem,15vw,13rem);line-height:.82}.hero__t span{display:block}
+.hero__t{font-size:clamp(4rem,15vw,13rem);line-height:1.05}.hero__t span{display:block}
 .reveal{animation:reveal .8s var(--ease) var(--d) both}
-@keyframes reveal{from{clip-path:polygon(0 0,0 0,-10% 100%,0 100%)}to{clip-path:polygon(0 0,110% 0,100% 100%,0 100%)}}
+@keyframes reveal{from{clip-path:polygon(0 -20%,0 -20%,-10% 120%,0 120%)}to{clip-path:polygon(0 -20%,110% -20%,100% 120%,0 120%)}}
 .blade{position:absolute;left:-10%;top:58%;width:130%;height:1px;transform-origin:left;transform:rotate(-18deg);background:linear-gradient(90deg,transparent,#fff,transparent);animation:blade 1.1s var(--ease) .5s both;pointer-events:none}
 @keyframes blade{from{transform:rotate(-18deg) scaleX(0)}to{transform:rotate(-18deg) scaleX(1)}}
 .hero__row{margin-top:48px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end}.hero__row .lead{max-width:26rem;color:rgba(237,237,237,.8)}
