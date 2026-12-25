@@ -10,7 +10,7 @@ fieldset{border:0}[hidden]{display:none!important}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 .display{font-family:var(--display);font-weight:800;text-transform:uppercase}
 .muted{color:var(--muted)}.small{font-size:.8125rem}.lead{font-size:1.125rem;line-height:1.65}
-.h2{font-size:clamp(3.75rem,8vw,6rem);line-height:.9}.section{padding:160px 0}.sec__intro{margin-top:20px;max-width:34rem}
+.h2{font-size:clamp(3.75rem,8vw,6rem);line-height:1}.section{padding:112px 0}.sec__intro{margin-top:20px;max-width:34rem}
 
 .header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(42,42,47,.7)}
 .header__in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -22,7 +22,10 @@ fieldset{border:0}[hidden]{display:none!important}
 .mobile-menu{position:fixed;inset:64px 0 0;z-index:49;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:24px;background:var(--bg)}
 .mobile-menu a{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:3.5rem;line-height:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--bg);font-weight:500;font-size:.9375rem;padding:16px 36px 16px 28px;border:0;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}.btn--sm{padding:10px 22px 10px 18px;font-size:.8125rem}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{clip-path:none;outline:2px solid var(--bg);outline-offset:-6px}
+/* ao recarregar, a primeira tela não serve de âncora: sem isto a página abre já rolada */
+.hero{overflow-anchor:none}
+.btn--sm{padding:10px 22px 10px 18px;font-size:.8125rem}
 .status{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.875rem;color:var(--muted)}
 .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}
 
@@ -96,7 +99,7 @@ fieldset{border:0}[hidden]{display:none!important}
  .hero{padding:96px 0 40px;min-height:100svh}.pizza{width:58vw;top:76px;right:4vw}
  .hero__t{font-size:clamp(3.5rem,17vw,6.5rem)}.hero__row{margin-top:28px;gap:24px;flex-direction:column;align-items:flex-start}.hero__row>div{width:100%}.hero__row .btn{width:100%;min-height:52px}
  .cat{padding-top:40px}.cat h3{font-size:2rem}
- .grid{grid-template-columns:1fr;gap:12px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
  .item{flex-direction:row}.item__img{width:112px;aspect-ratio:1/1;flex-shrink:0}.item__b{padding:12px;gap:4px}.item h4{font-size:1.375rem}.item p{font-size:.8125rem}
  .item__buy{padding-top:6px}.price{font-size:1.5rem}
  .how__in{grid-template-columns:1fr;gap:32px}.steps li{grid-template-columns:48px 1fr;gap:16px;padding:24px 0}.steps .display{font-size:3rem}
@@ -104,6 +107,9 @@ fieldset{border:0}[hidden]{display:none!important}
  .footer{padding:48px 0 120px}.footer__in{flex-direction:column;gap:24px}
  .mobile-bar{position:fixed;inset:auto 0 0;z-index:40;display:block;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,10,10,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
  .btn--flat{width:100%;clip-path:none;min-height:52px}.toast{bottom:84px}
+ .mobile-bar{transition:transform .2s}.mobile-bar.is-hidden{transform:translateY(100%)}
+ .big:not(.big--sm){font-size:8.6vw;white-space:nowrap}
+ .item__b{min-width:0}.sizes .add{padding-inline:8px;min-width:0}
 }
 @media(max-width:380px){.item__img{width:92px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -113,7 +119,7 @@ fieldset{border:0}[hidden]{display:none!important}
 @media(max-width:767px){.drink{flex-wrap:wrap;gap:8px 16px}.drink h4{font-size:1.25rem}.drink div{gap:14px}}
 
 /* ajuste: pizza menor para não encostar no título (desktop) */
-@media(min-width:768px){.hero__t{font-size:clamp(4rem,13vw,11rem)}.pizza{width:min(30vw,380px);right:clamp(8px,5vw,100px);top:96px}}
+@media(min-width:768px){.hero__t{font-size:clamp(3.5rem,min(13vw,calc((100svh - 345px) / 3.15)),11rem)}.pizza{width:min(30vw,380px);right:clamp(8px,5vw,100px);top:96px}}
 
 /* fotos de produto (horizontais): recorte 4:3 para mostrar o prato inteiro */
 .item__img{aspect-ratio:4/3}

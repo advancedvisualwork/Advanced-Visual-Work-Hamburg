@@ -69,6 +69,7 @@ function renderBag() {
     <div class="qty"><button type="button" data-dec="${l.k}" aria-label="Diminuir ${l.name}">−</button><span aria-live="polite">${l.qty}</span><button type="button" data-inc="${l.k}" aria-label="Aumentar ${l.name}">+</button></div></li>`).join("");
   $("#empty").hidden = n > 0; $("#form").hidden = n === 0; $("#send").disabled = n === 0;
   $("#sub").textContent = brl(sub);
+  atualizaBarra();
 }
 function add(id, size) { const k = id + "|" + (size || ""); bag[k] = (bag[k] || 0) + 1; save(); renderBag(); const it = CONFIG.items.find(i => i.id === id); toast(`${it.name}${size ? " (" + size + ")" : ""} adicionado`); }
 
@@ -80,12 +81,12 @@ document.addEventListener("click", (e) => {
 });
 
 let opener = null;
-function openBag() { opener = document.activeElement; $("#bag").hidden = false; document.body.style.overflow = "hidden"; $("#bagClose").focus(); }
-function closeBag() { $("#bag").hidden = true; document.body.style.overflow = ""; if (opener) opener.focus(); }
+function openBag() { opener = document.activeElement; $("#bag").hidden = false; document.body.style.overflow = "hidden"; syncInert(); $("#bagClose").focus(); }
+function closeBag() { if ($("#bag").hidden) return; $("#bag").hidden = true; document.body.style.overflow = ""; syncInert(); if (opener) opener.focus(); }
 $("#bagBtn").addEventListener("click", openBag);
 $("#barBtn").addEventListener("click", () => count() ? openBag() : $("#cardapio").scrollIntoView());
 $("#clear").addEventListener("click", () => { bag = {}; save(); renderBag(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeBag(); setMenu(false); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeBag(); if (!menu.hidden) { setMenu(false); menuBtn.focus(); } } });
 
 /* entrega x retirada */
 const mode = () => document.querySelector('input[name="mode"]:checked').value;
@@ -113,11 +114,43 @@ $("#form").addEventListener("submit", (e) => {
   window.open(url, "_blank", "noopener");
 });
 
-/* menu mobile */
-const menuBtn = $("#menuBtn"), menu = $("#menu");
-function setMenu(open) { menu.hidden = !open; menuBtn.setAttribute("aria-expanded", open); menuBtn.textContent = open ? "Fechar" : "Menu"; document.body.style.overflow = open ? "hidden" : ""; }
+/* menu mobile e sacola: com um deles aberto, o resto da página fica inerte */
+const menuBtn = $("#menuBtn"), menu = $("#menu"), bar = $(".mobile-bar");
+let barEscondida = false;
+const visiveis = new Set();
+function syncInert() {
+  const aberto = !menu.hidden, sacola = !$("#bag").hidden;
+  $("header").inert = sacola;
+  $("main").inert = aberto || sacola;
+  $("footer").inert = aberto || sacola;
+  bar.inert = aberto || sacola || barEscondida;
+}
+function setMenu(open) {
+  if (!open && menu.hidden) return;
+  if (!open && menu.contains(document.activeElement)) menuBtn.focus();
+  menu.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "Fechar" : "Menu";
+  document.body.style.overflow = open ? "hidden" : "";
+  syncInert();
+  if (open) menu.querySelector("a").focus();
+}
 menuBtn.addEventListener("click", () => setMenu(menu.hidden));
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 window.matchMedia("(min-width:768px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
+/* barra do celular: some enquanto o botão principal da página estiver na tela; com itens na sacola fica sempre (vira "Ver sacola") */
+function atualizaBarra() {
+  barEscondida = visiveis.size > 0 && count() === 0;
+  bar.classList.toggle("is-hidden", barEscondida);
+  syncInert();
+}
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => e.isIntersecting ? visiveis.add(e.target) : visiveis.delete(e.target));
+    atualizaBarra();
+  });
+  [$("#inicio .btn"), $("#contato .btn")].forEach(el => io.observe(el));
+}
 
 renderBag();
